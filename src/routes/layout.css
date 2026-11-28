@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Bronova;
+  font-display: optional;
+  ascent-override: 100%;
+  src: url('./../fonts/Bronova-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Creato;
+  font-display: optional;
+  src: url('./../fonts/CreatoDisplay-Bold.woff2') format('woff2')
+}
+
+@font-face {
+  font-family: LT Asus;
+  font-display: optional;
+  size-adjust: 110%;
+  ascent-override: 95%;
+  src: url('./../fonts/LTAsus.woff2') format('woff2')
+}
+
+@theme {
+  --font-heading: 'Bronova', sans-serif;
+  --font-display: 'Creato', sans-serif;
+  --font-strory: 'LT Asus', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-slate-900 text-blue-50 font-display
+  }
+}
+
+@layer components {
+  .card {
+    /* max-w-100 is just wide enough to fill common smartphone screens */
+    @apply flex flex-1 flex-col max-w-100
+  }
+  .bg-strengthinventory {
+    @apply bg-olive-600
+  }
+  .bg-nordentop100 {
+    @apply bg-green-950
+  }
+  .bg-blog {
+    @apply bg-slate-800
+  }
+  .bg-oskaria {
+    @apply bg-mauve-500
+  }
+  .markdown {
+    h1 {
+      @apply text-3xl font-bold
+    }
+    h2 {
+      @apply pt-5 pb-1.5 text-2xl font-bold
+    }
+    br {
+      @apply block my-1
+    }
+  }
+}
