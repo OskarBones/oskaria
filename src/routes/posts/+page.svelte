@@ -49,7 +49,9 @@
         class="
           flex rounded-sm shadow-md p-1 text-sm
           bg-{topic.replace(/ /g, '').toLowerCase()}"
-        href={resolve(`/posts/${id}`)}
+        href={resolve('/posts/[id]', {
+          id: id
+        })}
       >
         <div class="rounded-sm h-15 w-15">
           {#if topic === 'strength inventory'}

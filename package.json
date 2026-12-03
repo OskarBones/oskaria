@@ -1,8 +1,8 @@
 {
-	"name": "oskaria",
-	"version": "1.0.0",
+	"name": "Oskaria",
+	"version": "1",
 	"license": "CC-BY-NC-SA-4.0",
-	"author": "Oskar Bones <oskarbones@pm.me> (https://www.oskaria.click/)",
+	"author": "Oskar Bones <oskarbones@pm.me> (https://www.oskaria.zone/)",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
@@ -13,9 +13,11 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@iconify-svelte/emojione-v1": "^1.0.3",
 		"@iconify-svelte/game-icons": "^1.0.3",
 		"@iconify-svelte/logos": "^1.0.7",
 		"@iconify-svelte/tabler": "^1.0.17",
+		"@iconify-svelte/thesvg-color": "^1.0.10",
 		"@playwright/test": "^1.60.0",
 		"@stylistic/eslint-plugin": "^6.0.1",
 		"@sveltejs/adapter-netlify": "^7.1.0",

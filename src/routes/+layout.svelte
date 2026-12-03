@@ -3,7 +3,6 @@
   import { resolve } from '$app/paths';
   let { children } = $props();
   import './layout.css';
-  import { page } from '$app/state';
 
   import Sunspear from '@iconify-svelte/game-icons/sun-spear';
 
@@ -42,7 +41,7 @@
         style:font-size="{30}px"
         class="leading-none font-heading"
       >
-        by <a class="font-heading" href={resolve('/oskar')}>Oskar Bones</a>
+        by Oskar Bones
       </span>
     </h1>
 

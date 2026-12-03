@@ -1,12 +1,13 @@
-import { eq } from 'drizzle-orm';
-
-import { db } from '#lib/server/db';
-import { posts } from '#lib/server/db/schema';
+import { db } from '#lib/server/db/index.js';
 
 export const load = async ({ params }) => {
-  const post = await db.select().from(posts)
-    .where(eq(posts.id, params.id));
+  const post = db.query.posts.findFirst({
+    where: (posts, { eq }) => eq(posts.id, params.id)
+  });
+
+  post.catch(() => {});
+
   return {
-    post: post[0]
+    post: await post
   };
 };

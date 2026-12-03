@@ -1,6 +1,7 @@
 <script>
   import Norden from './Norden.svelte';
   import Posts from './Posts.svelte';
+  import Quizlet from './Quizlet.svelte';
   import Strory from './Strory.svelte';
 
   let isNordenReady = $state(false);
@@ -16,8 +17,9 @@
     : '0'}
   class="flex flex-1 flex-wrap justify-center p-3 gap-3 transition duration-400"
 >
-  <Strory />
   <Norden bind:isNordenReady />
+  <Quizlet />
+  <Strory />
   <Posts
     latestPosts={posts
       .sort((a, b) => +b.created - +a.created)
