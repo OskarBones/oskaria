@@ -14,7 +14,7 @@
     class="rounded-sm bg-blue-50 px-1 w-fit text-slate-950"
     href={resolve('/posts')}
   >
-    return to all posts
+    view all posts
   </a>
 {/snippet}
 

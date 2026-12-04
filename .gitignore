@@ -32,6 +32,5 @@ init-db
 playwright.config.ts
 src/routes/api
 src/routes/oskar
-src/routes/+error.svelte
 src/lib/index.ts
 src/params

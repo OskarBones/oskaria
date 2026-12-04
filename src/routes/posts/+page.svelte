@@ -14,20 +14,21 @@
 </script>
 
 <div
-  style:opacity={areImagesReady
-    ? '1'
-    : '0'}
   /* important min-w */
   class="
-    flex flex-col items-center gap-3 p-3
-    w-full min-w-60 transition duration-400"
+    flex flex-col items-center gap-3 p-3 w-full min-w-60"
 >
   <h1 class="text-2xl font-heading font-bold">
     Posts by Oskar
   </h1>
 
   {#each posts as { id, topic, title, created } (id)}
-    <div class="flex flex-col w-full max-w-150">
+    <div
+      style:opacity={areImagesReady
+        ? '1'
+        : '0'}
+      class="flex flex-col w-full max-w-150 transition duration-400"
+    >
       <div class="flex justify-between">
         <p
           class="
