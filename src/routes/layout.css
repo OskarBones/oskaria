@@ -2,20 +2,20 @@
 
 @font-face {
   font-family: Bronova;
-  font-display: optional;
+  font-display: block;
   ascent-override: 100%;
   src: url('./../fonts/Bronova-Bold.woff2') format('woff2');
 }
 
 @font-face {
   font-family: Creato;
-  font-display: optional;
+  font-display: block;
   src: url('./../fonts/CreatoDisplay-Bold.woff2') format('woff2')
 }
 
 @font-face {
   font-family: LT Asus;
-  font-display: optional;
+  font-display: block;
   size-adjust: 110%;
   ascent-override: 95%;
   src: url('./../fonts/LTAsus.woff2') format('woff2')
