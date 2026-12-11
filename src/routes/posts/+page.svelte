@@ -68,7 +68,6 @@
         }
       })}
       in:slide={{ delay: transitionDelay, duration: 300 }}
-      out:blur
     >
       <div class="flex justify-between">
         <p

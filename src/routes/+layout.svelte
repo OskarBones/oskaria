@@ -1,10 +1,9 @@
 <script>
+  import { blur } from 'svelte/transition';
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
   let { children } = $props();
   import './layout.css';
-
-  import { resetVisiblePostCount } from './posts/state.svelte.js';
 
   import Caretdownfilled from '@iconify-svelte/tabler/caret-down-filled';
   import Caretupfilled from '@iconify-svelte/tabler/caret-up-filled';
@@ -32,6 +31,7 @@
   <div
     class="
       flex flex-col items-center min-h-dvh bg-slate-900 overflow-scroll"
+    in:blur={{ duration: 500 }}
   >
     <div class="fixed top-0 flex flex-col items-center z-1">
       <h1
@@ -45,9 +45,6 @@
           style:font-size="{headerSize * 0.55}px"
           class="flex leading-none font-heading"
           href={resolve('/')}
-          onclick={() => {
-            resetVisiblePostCount();
-          }}
         >
           <Sunspear width="{headerSize * 0.55}px" />SKARIA
         </a>
@@ -89,7 +86,6 @@
             href={resolve('/about')}
             onclick={() => {
               navbarVisible = false;
-              resetVisiblePostCount();
             }}
           >
             ABOUT

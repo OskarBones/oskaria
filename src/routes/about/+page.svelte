@@ -1,3 +1,13 @@
+<script>
+  import { onMount } from 'svelte';
+
+  import { resetVisiblePostCount } from '../posts/state.svelte.js';
+
+  onMount(() => {
+    resetVisiblePostCount();
+  });
+</script>
+
 <div class="flex flex-col gap-7 p-3 pt-4">
   <h2 class="text-3xl font-heading">About Oskaria</h2>
 

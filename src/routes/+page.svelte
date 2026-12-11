@@ -1,5 +1,8 @@
 <script>
-  import { blur, fade } from 'svelte/transition';
+  import { blur } from 'svelte/transition';
+  import { onMount } from 'svelte';
+
+  import { resetVisiblePostCount } from './posts/state.svelte.js';
 
   import Norden from './Norden.svelte';
   import Posts from './Posts.svelte';
@@ -11,6 +14,10 @@
 
   let { data } = $props();
   const posts = $derived(data.posts);
+
+  onMount(() => {
+    resetVisiblePostCount();
+  });
 </script>
 
 <!-- have Norden and Posts load assets -->
