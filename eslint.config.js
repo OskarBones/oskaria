@@ -165,6 +165,9 @@ export default defineConfig(
         extraFileExtensions: ['.svelte'],
         parser: ts.parser
       }
+    },
+    rules: {
+      '@stylistic/indent': ['off']
     }
   }
 );

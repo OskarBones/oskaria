@@ -1,7 +1,6 @@
 import adapter from '@sveltejs/adapter-netlify';
 import { defineConfig } from 'vitest/config';
 import { enhancedImages } from '@sveltejs/enhanced-img';
-import { mdsvex } from 'mdsvex';
 import { playwright } from '@vitest/browser-playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -9,7 +8,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   plugins: [
     enhancedImages(),
-    mdsvex({ extensions: ['.svx', '.md'] }),
     tailwindcss(),
     sveltekit({
       compilerOptions: {

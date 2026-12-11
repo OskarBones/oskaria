@@ -15,7 +15,7 @@
   style:opacity={isNordenReady && isPostsReady
     ? '1'
     : '0'}
-  class="flex flex-1 flex-wrap justify-center p-3 gap-3 transition duration-400"
+  class="flex flex-1 flex-wrap justify-center gap-3 transition duration-400"
 >
   <Norden bind:isNordenReady />
   <Quizlet />

@@ -1,5 +1,12 @@
 <script>
+  import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
+  import { slide } from 'svelte/transition';
+
+  import {
+    getVisiblePostCount,
+    incrementVisiblePostCount
+  } from './state.svelte.js';
 
   import Bubbletext from '@iconify-svelte/tabler/bubble-text';
   import Gymbag from '@iconify-svelte/game-icons/gym-bag';
@@ -7,27 +14,60 @@
 
   import Norden from '../../lib/assets/Norden.webp';
 
+  let visiblePostCount = $derived(getVisiblePostCount());
+  function addVisiblePost () {
+    incrementVisiblePostCount();
+  }
+  let desiredPostCount = $state(10);
+
+  // Give image assets time to load before showing the posts.
+  // The images set this to 0 after loading.
+  let transitionDelay = $state(250);
+
   let { data } = $props();
   const posts = $derived(data.posts.sort((a, b) => +b.created - +a.created));
+  const totalPostCount = $derived(data.posts.length);
+  const visiblePosts = $derived(posts.slice(0, visiblePostCount));
 
-  let areImagesReady = $state(false);
+  onMount(() => {
+    if (visiblePostCount === 0) {
+      incrementVisiblePostCount();
+      // addVisiblePost() called again by onintroend
+    }
+  });
 </script>
 
 <div
   /* important min-w */
   class="
-    flex flex-col items-center gap-3 p-3 w-full min-w-60"
+    flex flex-col items-center gap-3 w-full min-w-60"
 >
   <h1 class="text-2xl font-heading font-bold">
     Posts by Oskar
   </h1>
 
-  {#each posts as { id, topic, title, created } (id)}
+  <!--
+  Load the image assets and then remove the transition delay,
+  which is manually given a value in <script>.
+  -->
+  <enhanced:img
+    class="hidden"
+    alt="blog img"
+    onload={() => {
+      transitionDelay = 0;
+    }}
+    src={Norden}
+  ></enhanced:img>
+
+  {#each visiblePosts as { id, topic, title, created } (id)}
     <div
-      style:opacity={areImagesReady
-        ? '1'
-        : '0'}
-      class="flex flex-col w-full max-w-150 transition duration-400"
+      class="flex flex-col w-full max-w-150"
+      onintroend={(() => {
+        if (visiblePostCount < desiredPostCount) {
+          addVisiblePost();
+        }
+      })}
+      transition:slide={{ delay: transitionDelay, duration: 300 }}
     >
       <div class="flex justify-between">
         <p
@@ -61,9 +101,6 @@
             <enhanced:img
               class="rounded-sm"
               alt="blog img"
-              onload={() => {
-                areImagesReady = true;
-              }}
               src={Norden}
               width="60px"
             ></enhanced:img>
@@ -77,4 +114,17 @@
       </a>
     </div>
   {/each}
+
+  <button
+    class="cursor-pointer"
+    hidden={desiredPostCount === totalPostCount}
+    onclick={() => {
+      addVisiblePost();
+      desiredPostCount = Math.min(desiredPostCount + 10, totalPostCount);
+      // addVisiblePost() called again by onintroend
+    }}
+    type="button"
+  >
+    show more
+  </button>
 </div>

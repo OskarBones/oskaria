@@ -1,6 +1,8 @@
 <script>
   import { resolve } from '$app/paths';
 
+  import { resetVisiblePostCount } from '../state.svelte.js';
+
   import { marked } from 'marked';
 
   import NordenLink from '../../NordenLink.svelte';
@@ -22,12 +24,15 @@
   <a
     class="rounded-sm bg-blue-50 px-1 w-fit text-slate-950"
     href={resolve('/')}
+    onclick={() => {
+      resetVisiblePostCount();
+    }}
   >
     return Home
   </a>
 {/snippet}
 
-<div class="flex flex-col gap-3 p-3 w-full transition duration-400">
+<div class="flex flex-col gap-3 w-full transition duration-400">
   <nav class="flex gap-3">
     {@render returnToPostsButton()}
     {@render returnToHomeButton()}
