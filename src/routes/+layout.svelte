@@ -87,7 +87,10 @@
               rounded-sm bg-slate-700 px-3 cursor-pointer text-sm
               hover:bg-slate-600 active:hover:bg-slate-700"
             href={resolve('/about')}
-            onclick={() => navbarVisible = false}
+            onclick={() => {
+              navbarVisible = false;
+              resetVisiblePostCount();
+            }}
           >
             ABOUT
           </a>
@@ -116,7 +119,7 @@
     <div
       id="children"
       style:margin-top="{headerSize + (navbarSize * 4)}px"
-      class="flex p-3 pt-4 w-full"
+      class="flex p-3 pt-6 w-full"
     >
       {@render children()}
     </div>

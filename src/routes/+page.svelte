@@ -1,4 +1,6 @@
 <script>
+  import { blur, fade } from 'svelte/transition';
+
   import Norden from './Norden.svelte';
   import Posts from './Posts.svelte';
   import Quizlet from './Quizlet.svelte';
@@ -11,19 +13,32 @@
   const posts = $derived(data.posts);
 </script>
 
-<div
-  style:opacity={isNordenReady && isPostsReady
-    ? '1'
-    : '0'}
-  class="flex flex-1 flex-wrap justify-center gap-3 transition duration-400"
->
-  <Norden bind:isNordenReady />
-  <Quizlet />
-  <Strory />
-  <Posts
-    latestPosts={posts
-      .sort((a, b) => +b.created - +a.created)
-      .slice(0, 3)}
-    bind:isPostsReady
-  />
-</div>
+<!-- have Norden and Posts load assets -->
+{#if !isNordenReady || !isPostsReady}
+  <div class="hidden">
+    <Norden bind:isNordenReady />
+    <Posts
+      latestPosts={posts
+        .sort((a, b) => +b.created - +a.created)
+        .slice(0, 3)}
+      bind:isPostsReady
+    />
+  </div>
+{/if}
+
+{#if isNordenReady && isPostsReady}
+  <div
+    class="flex flex-1 flex-wrap justify-center gap-3 transition duration-400"
+    transition:blur={{ duration: 500 }}
+  >
+    <Norden bind:isNordenReady />
+    <Quizlet />
+    <Strory />
+    <Posts
+      latestPosts={posts
+        .sort((a, b) => +b.created - +a.created)
+        .slice(0, 3)}
+      bind:isPostsReady
+    />
+  </div>
+{/if}

@@ -1,7 +1,7 @@
 <script>
+  import { blur, slide } from 'svelte/transition';
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
-  import { slide } from 'svelte/transition';
 
   import {
     getVisiblePostCount,
@@ -18,7 +18,7 @@
   function addVisiblePost () {
     incrementVisiblePostCount();
   }
-  let desiredPostCount = $state(10);
+  let desiredPostCount = $state(5);
 
   // Give image assets time to load before showing the posts.
   // The images set this to 0 after loading.
@@ -67,7 +67,8 @@
           addVisiblePost();
         }
       })}
-      transition:slide={{ delay: transitionDelay, duration: 300 }}
+      in:slide={{ delay: transitionDelay, duration: 300 }}
+      out:blur
     >
       <div class="flex justify-between">
         <p
@@ -120,7 +121,7 @@
     hidden={desiredPostCount === totalPostCount}
     onclick={() => {
       addVisiblePost();
-      desiredPostCount = Math.min(desiredPostCount + 10, totalPostCount);
+      desiredPostCount = Math.min(desiredPostCount + 5, totalPostCount);
       // addVisiblePost() called again by onintroend
     }}
     type="button"
